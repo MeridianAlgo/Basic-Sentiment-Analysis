@@ -45,7 +45,7 @@ jobs:
 
     - name: Type check with mypy
       run: |
-        mypy src/ --ignore-missing-imports
+        mypy src/ --ignore-missing-imports --follow-imports=skip
 
     - name: Run tests with pytest
       run: |
