@@ -1,13 +1,14 @@
 """Unit tests for Stock Sentiment Analyzer."""
 
 from unittest.mock import Mock, patch
-from main import load_model, analyze_headlines, print_summary
+
+from src.analyzer import analyze_headlines, load_model, print_summary
 
 
 class TestLoadModel:
     """Tests for load_model function."""
 
-    @patch("main.pipeline")
+    @patch("src.analyzer.pipeline")
     def test_load_model_returns_pipeline(self, mock_pipeline):
         """Test that load_model returns a pipeline object."""
         mock_pipeline.return_value = Mock()
