@@ -239,3 +239,7 @@ Last updated: January 2026
 Made by:
 Richard Zhu
 https://github.com/ZelinZhu-Richard
+
+Edited by:
+The MeridianAlgo Team
+
