@@ -1,0 +1,31 @@
+__pycache__/
+*.pyc
+
+.venv/
+venv/
+
+.DS_Store
+
+.vscode/
+
+.ipynb_checkpoints/
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# IDE
+*.swp
+*.swo
+*~
+.idea/
+
+# OS
+Thumbs.db

@@ -1,125 +1,171 @@
 # Stock Sentiment Analyzer
 
-Simple tool using Hugging Face to analyze financial news sentiment for stocks.
-Built for learning Python + ML.
+[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+[![Linting: flake8](https://img.shields.io/badge/linting-flake8-blue.svg)](https://flake8.pycqa.org/)
+[![Tests](https://github.com/YOUR_USERNAME/stock-sentiment-analyzer/actions/workflows/lint.yml/badge.svg)](https://github.com/YOUR_USERNAME/stock-sentiment-analyzer/actions)
 
-## Project Goal
-Build a small Python script that:
-- Takes a stock ticker (e.g. "AAPL", "TSLA")
-- Analyzes sample financial news headlines
-- Uses a pre-trained model to predict if each headline is **positive**, **negative**, or **neutral** for the stock
-- Prints nice results (with confidence scores)
+A Python tool that uses **FinBERT** (Hugging Face Transformers) to classify financial news headlines as positive, negative, or neutral sentiment.
 
-This teaches:
-- Installing & using Hugging Face
-- Loading pre-trained models
-- Basic text processing
-- Git workflow (create repo → commit → push)
+## Features
 
-**Recommended Model** (as of Jan 2026):  
-Use `ProsusAI/finbert` — it's specifically trained for financial text and does great on stock news (positive / negative / neutral).
+- Real-time sentiment analysis of financial headlines
+- FinBERT model fine-tuned for financial text
+- Confidence scores for each prediction
+- Summary statistics across multiple headlines
+- Fully tested with pytest
+- Type hints and linting
 
-Alternative easy & fast one: `mrm8488/distilroberta-finetuned-financial-news-sentiment-analysis` (lighter & faster).
+## Installation
 
-## Step-by-Step Tasks for Your Intern (Give Him This List Exactly)
+### Prerequisites
+- Python 3.8+
+- pip
 
-### **Task 1: Setup Environment & Git Repo** (1-2 hours)
-1. Create a new folder on your computer called `stock-sentiment-analyzer` 
-2. Open terminal/command prompt inside that folder
-3. Run: `git init` 
-4. Create a file called `README.md` with this text:
-   ```
-   # Stock Sentiment Analyzer
-   Simple tool using Hugging Face to analyze financial news sentiment for stocks.
-   Built for learning Python + ML.
-   ```
-5. Create a file called `requirements.txt` with:
-   ```
-   transformers
-   torch   # or tensorflow if you prefer
-   ```
-6. Run: `pip install -r requirements.txt` 
-7. Create an empty file called `main.py` 
-8. Commit everything:
-   ```
-   git add .
-   git commit -m "Initial project setup: README, requirements, empty main.py"
-   ```
-9. Create a new GitHub repo called `stock-sentiment-analyzer` (don't add README)
-10. Push: follow GitHub instructions to link & push (remote add + push)
+### Setup
 
-### **Task 2: Write the Basic Sentiment Script** (2-4 hours)
-In `main.py`, write code that does this:
+```bash
+# Clone the repository
+git clone https://github.com/YOUR_USERNAME/stock-sentiment-analyzer.git
+cd stock-sentiment-analyzer
 
-```python
-# main.py
-from transformers import pipeline
+# Create virtual environment
+python3 -m venv .venv
 
-# Load the financial sentiment model (only once!)
-print("Loading FinBERT model... (this may take a minute the first time)")
-sentiment_pipeline = pipeline("sentiment-analysis", model="ProsusAI/finbert")
+# Activate virtual environment
+# On macOS/Linux:
+source .venv/bin/activate
+# On Windows:
+.venv\Scripts\activate
 
-# Sample financial headlines (you can add more!)
-headlines = [
-    "Apple reports record quarterly profits and announces new iPhone",
-    "Tesla stock plunges 12% after Elon Musk controversial tweet",
-    "Amazon faces antitrust lawsuit from FTC",
-    "NVIDIA beats earnings expectations, stock surges 8%",
-    "The market is stable today with minor fluctuations"
-]
-
-print("\nAnalyzing stock news sentiment:\n")
-for headline in headlines:
-    result = sentiment_pipeline(headline)[0]  # returns list with 1 dict
-    label = result['label']          # e.g. 'positive', 'negative', 'neutral'
-    score = result['score'] * 100    # convert to percentage
-    print(f"Headline: {headline}")
-    print(f"Sentiment: {label} (Confidence: {score:.1f}%)\n")
+# Install dependencies
+pip install -r requirements.txt
 ```
 
-Run it with: `python main.py` 
+## Usage
 
-It should print nice output!
+### Interactive Mode
 
-### **Task 3: Make It Interactive** (1-2 hours – bonus if time)
-Add this at the top so user can input their own headlines:
-
-```python
-print("Stock News Sentiment Analyzer")
-print("Enter headlines (one per line). Type 'done' when finished.\n")
-
-headlines = []
-while True:
-    text = input("Headline: ").strip()
-    if text.lower() == 'done':
-        break
-    if text:
-        headlines.append(text)
-
-# then do the for loop analysis on headlines
+```bash
+python main.py
 ```
 
-### **Task 4: Polish & Push to GitHub** (30-60 min)
-1. Add comments to your code explaining what each part does
-2. Update README.md with:
-   - Project description
-   - How to install & run
-   - Example output screenshot (optional but nice)
-3. Commit & push:
-   ```
-   git add .
-   git commit -m "Complete basic stock sentiment analyzer with FinBERT"
-   git push origin main
-   ```
-4. (Bonus) Create a requirements.txt update if needed, and maybe add a `.gitignore` for `__pycache__` etc.
+Then enter headlines one per line. Type `done` when finished:
 
-### **Task 5: Final Deliverable** (Tell him to do this)
-- Share the GitHub repo link with you
-- Run the script live (show you in terminal or record a 30-sec video)
-- Explain in 2-3 sentences: "What did the model think about AAPL news? Why is this useful for trading?"
+```
+Stock News Sentiment Analyzer
+Enter headlines (one per line). Type 'done' when finished.
 
-This whole project should take 1-2 days max for a Python-knowing beginner. It's 100% doable without prior ML experience, but he'll learn a ton about modern AI tools.
+Headline: NVIDIA beats earnings expectations, stock surges 8%
+Headline: Tesla stock plunges 12% after controversial tweet
+Headline: done
 
-If he gets stuck → tell him to Google "huggingface pipeline sentiment-analysis example" or ask you/ChatGPT for specific errors.
+Analyzing stock news sentiment:
 
-Let me know when he finishes — I can give the next level task (e.g. add real news fetching via API or integrate with your Fin.AI model)! 🚀
+--------------------------------------------------------------------------------
+1. Headline: NVIDIA beats earnings expectations, stock surges 8%
+   Sentiment: POSITIVE | Confidence: 90.8%
+
+2. Headline: Tesla stock plunges 12% after controversial tweet
+   Sentiment: NEGATIVE | Confidence: 87.3%
+
+--------------------------------------------------------------------------------
+
+Summary (2 headlines analyzed):
+  Positive: 1 (50.0%)
+  Negative: 1 (50.0%)
+  Neutral:  0 (0.0%)
+```
+
+## Development
+
+### Running Tests
+
+```bash
+# Run all tests
+pytest
+
+# Run with coverage report
+pytest --cov=. --cov-report=html
+```
+
+### Code Quality
+
+```bash
+# Format code with black
+black main.py
+
+# Lint with flake8
+flake8 main.py
+
+# Type checking with mypy
+mypy main.py
+```
+
+## Project Structure
+
+```
+stock-sentiment-analyzer/
+├── main.py                 # Main application
+├── test_main.py           # Unit tests
+├── requirements.txt       # Python dependencies
+├── .gitignore            # Git ignore rules
+├── README.md             # This file
+└── .github/
+    └── workflows/
+        └── lint.yml      # CI/CD workflow
+```
+
+## How It Works
+
+1. **Model Loading**: Uses FinBERT, a BERT model fine-tuned on financial text
+2. **Headline Input**: Accepts user-provided financial news headlines
+3. **Sentiment Analysis**: Classifies each headline as positive, negative, or neutral
+4. **Confidence Scoring**: Returns confidence percentage for each prediction
+5. **Summary Statistics**: Aggregates results across all headlines
+
+## Model Details
+
+- **Model**: `ProsusAI/finbert`
+- **Task**: Sentiment classification
+- **Labels**: Positive, Negative, Neutral
+- **Framework**: Hugging Face Transformers
+
+## Requirements
+
+See `requirements.txt` for full list:
+- transformers >= 4.30.0
+- torch >= 2.0.0
+- pytest >= 7.4.0
+- black >= 23.0.0
+- flake8 >= 6.0.0
+- mypy >= 1.0.0
+
+## License
+
+MIT License - see LICENSE file for details
+
+## Contributing
+
+Contributions welcome! Please:
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Run tests and linting
+5. Submit a pull request
+
+## Troubleshooting
+
+### Model Download Issues
+The first run downloads the FinBERT model (~500MB). Ensure you have:
+- Stable internet connection
+- Sufficient disk space
+- Proper Hugging Face cache permissions
+
+### CUDA/GPU Issues
+If you have GPU issues, the model will automatically fall back to CPU.
+
+## Version
+
+Current version: **v1.0.0**
