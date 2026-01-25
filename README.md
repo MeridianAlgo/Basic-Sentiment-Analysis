@@ -220,7 +220,7 @@ If you use this project in your research, please cite:
 ```bibtex
 @software{stock_sentiment_analyzer,
   title={Stock Sentiment Analyzer},
-  author={Your Name},
+  author=Richard Zhu,
   year={2026},
   url={https://github.com/MeridianAlgo/Basic-Sentiment-Analysis}
 }
@@ -235,3 +235,7 @@ For issues, questions, or suggestions, please open an issue on GitHub.
 Current version: **v1.0.0**
 
 Last updated: January 2026
+
+Made by:
+Richard Zhu
+https://github.com/ZelinZhu-Richard
