@@ -1,6 +1,6 @@
 """Stock News Sentiment Analyzer using FinBERT."""
 
-from typing import Any, Dict, List
+from typing import Any
 
 from transformers import pipeline
 
@@ -15,11 +15,11 @@ def load_model() -> Any:
     return pipeline("sentiment-analysis", model="ProsusAI/finbert")
 
 
-def get_headlines() -> List[str]:
+def get_headlines() -> list[str]:
     """Collect headlines from user input.
 
     Returns:
-        List[str]: List of headlines entered by user.
+        list[str]: List of headlines entered by user.
     """
     print("Stock News Sentiment Analyzer")
     print("Enter headlines (one per line). Type 'done' when finished.\n")
@@ -34,8 +34,8 @@ def get_headlines() -> List[str]:
 
 
 def analyze_headlines(
-    sentiment_pipeline: Any, headlines: List[str]
-) -> List[Dict[str, Any]]:
+    sentiment_pipeline: Any, headlines: list[str]
+) -> list[dict[str, Any]]:
     """Analyze headlines and return sentiment results.
 
     Args:
@@ -43,7 +43,7 @@ def analyze_headlines(
         headlines: List of headlines to analyze.
 
     Returns:
-        List[Dict[str, Any]]: List of sentiment analysis results.
+        list[dict[str, Any]]: List of sentiment analysis results.
     """
     if not headlines:
         print("\nNo headlines entered. Exiting.")
@@ -73,7 +73,7 @@ def analyze_headlines(
     return results
 
 
-def print_summary(results: List[Dict[str, Any]]) -> None:
+def print_summary(results: list[dict[str, Any]]) -> None:
     """Print sentiment analysis summary.
 
     Args:
